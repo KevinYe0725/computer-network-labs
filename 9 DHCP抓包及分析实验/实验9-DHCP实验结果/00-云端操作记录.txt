@@ -1,0 +1,40 @@
+Linux 6.18.64
+Python 3.12.14
+lo               UNKNOWN        127.0.0.1/8 
+eth0             UP             172.26.91.242/22 
+eth1             UP             172.31.8.158/28 
+
+$ unshare -Urn true
+unshare: cannot open /proc/self/uid_map: Read-only file system
+
+$ tshark -i lo -f "udp port 67 or udp port 68" -a duration:3
+Capturing on 'Loopback: lo'
+tshark: You do not have permission to capture on device "lo".
+(socket: Operation not permitted)
+Please check to make sure you have sufficient permissions.
+
+On Debian and Debian derivatives such as Ubuntu, if you have installed Wireshark from a package, try running
+
+    sudo dpkg-reconfigure wireshark-common
+
+selecting "<Yes>" in response to the question
+
+    Should non-superusers be able to capture packets?
+
+adding yourself to the "wireshark" group by running
+
+    sudo usermod -a -G wireshark {your username}
+
+and then logging out and logging back in again.
+
+If you did not install Wireshark from a package, ensure that Dumpcap has the needed CAP_NET_RAW and CAP_NET_ADMIN capabilities by running 
+
+    sudo setcap cap_net_raw,cap_net_admin=ep {path/to/}dumpcap
+
+and then restarting Wireshark.
+0 packets captured
+
+$ python3 loopback-dhcp.py
+lo               UNKNOWN        127.0.0.1/8 
+eth0             UP             172.26.91.242/22 
+eth1             UP             172.31.8.158/28 

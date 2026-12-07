@@ -1,0 +1,66 @@
+Linux 6.18.64
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             172.26.91.242/22 fe80::ecf9:a1ff:feb5:427c/64 
+eth1             UP             172.31.8.158/28 fe80::605a:5dff:fee9:7304/64 
+65534	65534
+
+$ ping -4 -n -c 3 -W 1 172.26.88.1
+/workspace/.network-labs-tools/probes/usr/bin/ping: socktype: SOCK_RAW
+/workspace/.network-labs-tools/probes/usr/bin/ping: socket: Operation not permitted
+/workspace/.network-labs-tools/probes/usr/bin/ping: => missing cap_net_raw+p capability or setuid?
+退出码 2
+
+$ traceroute -4 -n -q 1 -N 1 -m 3 -w 1 192.0.2.1 （strace）
+traceroute to 192.0.2.1 (192.0.2.1), 3 hops max, 60 byte packetssocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3
+setsockopt(3, SOL_IP, IP_MTU_DISCOVER, [0], 4) = 0
+setsockopt(3, SOL_SOCKET, SO_TIMESTAMP_OLD, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_RECVTTL, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_TTL, [1], 4)   = 0
+connect(3, {sa_family=AF_INET, sin_port=htons(33434), sin_addr=inet_addr("192.0.2.1")}, 28) = 0
+setsockopt(3, SOL_IP, IP_RECVERR, [1], 4) = 0
+sendto(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_", 32, 0, NULL, 0) = 32
+recvmsg(3, {msg_name={sa_family=AF_INET, sin_port=htons(33434), sin_addr=inet_addr("192.0.2.1")}, msg_namelen=28 => 16, msg_iov=[{iov_base="@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_", iov_len=1280}], msg_iovlen=1, msg_control=[{cmsg_len=32, cmsg_level=SOL_SOCKET, cmsg_type=SO_TIMESTAMP_OLD, cmsg_data={tv_sec=1796614465, tv_usec=399842}}, {cmsg_len=20, cmsg_level=SOL_IP, cmsg_type=IP_TTL, cmsg_data=[64]}, {cmsg_len=48, cmsg_level=SOL_IP, cmsg_type=IP_RECVERR, cmsg_data={ee_errno=113, ee_origin=2, ee_type=11, ee_code=0, ee_info=0, ee_data=0, offender={sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("172.26.88.1")}}}], msg_controllen=104, msg_flags=MSG_ERRQUEUE}, MSG_ERRQUEUE) = 32
+
+ 1  172.26.88.1  0.490 mssocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3
+setsockopt(3, SOL_IP, IP_MTU_DISCOVER, [0], 4) = 0
+setsockopt(3, SOL_SOCKET, SO_TIMESTAMP_OLD, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_RECVTTL, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_TTL, [2], 4)   = 0
+connect(3, {sa_family=AF_INET, sin_port=htons(33435), sin_addr=inet_addr("192.0.2.1")}, 28) = 0
+setsockopt(3, SOL_IP, IP_RECVERR, [1], 4) = 0
+sendto(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_", 32, 0, NULL, 0) = 32
+recvmsg(3, {msg_name={sa_family=AF_INET, sin_port=htons(33435), sin_addr=inet_addr("192.0.2.1")}, msg_namelen=28 => 16, msg_iov=[{iov_base="@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_", iov_len=1280}], msg_iovlen=1, msg_control=[{cmsg_len=32, cmsg_level=SOL_SOCKET, cmsg_type=SO_TIMESTAMP_OLD, cmsg_data={tv_sec=1796614465, tv_usec=400573}}, {cmsg_len=20, cmsg_level=SOL_IP, cmsg_type=IP_TTL, cmsg_data=[64]}, {cmsg_len=48, cmsg_level=SOL_IP, cmsg_type=IP_RECVERR, cmsg_data={ee_errno=111, ee_origin=2, ee_type=3, ee_code=3, ee_info=0, ee_data=0, offender={sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("172.26.88.1")}}}], msg_controllen=104, msg_flags=MSG_ERRQUEUE}, MSG_ERRQUEUE) = 32
+
+ 2  172.26.88.1  0.139 ms
++++ exited with 0 +++
+
+$ tshark -i eth0 -f icmp -a duration:5
+Capturing on 'eth0'
+tshark: You do not have permission to capture on device "eth0".
+(socket: Operation not permitted)
+Please check to make sure you have sufficient permissions.
+
+On Debian and Debian derivatives such as Ubuntu, if you have installed Wireshark from a package, try running
+
+    sudo dpkg-reconfigure wireshark-common
+
+selecting "<Yes>" in response to the question
+
+    Should non-superusers be able to capture packets?
+
+adding yourself to the "wireshark" group by running
+
+    sudo usermod -a -G wireshark {your username}
+
+and then logging out and logging back in again.
+
+If you did not install Wireshark from a package, ensure that Dumpcap has the needed CAP_NET_RAW and CAP_NET_ADMIN capabilities by running 
+
+    sudo setcap cap_net_raw,cap_net_admin=ep {path/to/}dumpcap
+
+and then restarting Wireshark.
+0 packets captured
+
+加分题：程序向本机未监听的 UDP 54321 发送一个实验报文
+sent 19 bytes ('127.0.0.1', 54479) ('127.0.0.1', 54321)
+ConnectionRefusedError [Errno 111] Connection refused

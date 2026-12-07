@@ -1,0 +1,9 @@
+frame.number	frame.time_relative	frame.len	eth.src	eth.dst	eth.type	ip.src	ip.dst	ip.hdr_len	tcp.hdr_len	http.request.method	http.request.uri	http.response.code	tcp.stream	arp.opcode	arp.src.hw_mac	arp.src.proto_ipv4	arp.dst.hw_mac	arp.dst.proto_ipv4
+1	0.000000000	42	00:d0:59:a9:3d:68	ff:ff:ff:ff:ff:ff	0x0806									1	00:d0:59:a9:3d:68	192.168.1.105	00:00:00:00:00:00	192.168.1.1
+2	0.001018000	60	00:06:25:da:af:73	00:d0:59:a9:3d:68	0x0806									2	00:06:25:da:af:73	192.168.1.1	00:d0:59:a9:3d:68	192.168.1.105
+6	13.542974000	60	00:80:ad:73:8d:ce	ff:ff:ff:ff:ff:ff	0x0806									1	00:80:ad:73:8d:ce	192.168.1.104	00:00:00:00:00:00	192.168.1.117
+10	17.466468000	686	00:d0:59:a9:3d:68	00:06:25:da:af:73	0x0800	192.168.1.105	128.119.245.12	20	20	GET	/ethereal-labs/HTTP-ethereal-lab-file3.html		1					
+12	17.498935000	1514	00:06:25:da:af:73	00:d0:59:a9:3d:68	0x0800	128.119.245.12	192.168.1.105	20	20		/ethereal-labs/HTTP-ethereal-lab-file3.html	200	1					
+13	17.500025000	1514	00:06:25:da:af:73	00:d0:59:a9:3d:68	0x0800	128.119.245.12	192.168.1.105	20	20				1					
+15	17.527057000	1514	00:06:25:da:af:73	00:d0:59:a9:3d:68	0x0800	128.119.245.12	192.168.1.105	20	20				1					
+16	17.527422000	489	00:06:25:da:af:73	00:d0:59:a9:3d:68	0x0800	128.119.245.12	192.168.1.105	20	20				1					

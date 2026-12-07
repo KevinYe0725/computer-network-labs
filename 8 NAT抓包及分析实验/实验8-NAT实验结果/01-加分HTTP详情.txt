@@ -1,0 +1,94 @@
+Frame 20: 767 bytes on wire (6136 bits), 767 bytes captured (6136 bits)
+Ethernet II, Src: 00:22:68:0d:ca:8f, Dst: 00:22:6b:45:1f:1b
+Internet Protocol Version 4, Src: 192.168.1.100, Dst: 74.125.106.31
+Transmission Control Protocol, Src Port: 4331, Dst Port: 80, Seq: 1, Ack: 1, Len: 713
+Hypertext Transfer Protocol
+    GET /safebrowsing/rd/goog-malware-shavar_s_15361-15365.15361-15365.: HTTP/1.1\r\n
+        Request Method: GET
+        Request URI: /safebrowsing/rd/goog-malware-shavar_s_15361-15365.15361-15365.:
+        Request Version: HTTP/1.1
+    Host: safebrowsing-cache.google.com\r\n
+    User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.9.0.14) Gecko/2009082707 Firefox/3.0.14 (.NET CLR 3.5.30729)\r\n
+    Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\r\n
+    Accept-Language: en-us,en;q=0.5\r\n
+    Accept-Encoding: gzip,deflate\r\n
+    Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7\r\n
+    Keep-Alive: 300\r\n
+    Connection: keep-alive\r\n
+    […] Cookie: PREF=ID=bf5d0bb622fc0544:U=f3b005fc50a5d6e7:TM=1248148747:LM=1250937140:GM=1:S=JrvbEJK_1TdhMdJS; NID=27=nBKmwWULTZsu7LjKEy9DazS3cvQEGC3qQJWZLVAdIo4X26oEbAcAqAyesnEZccqTF0l3F7q549rdZPw588xqiEGBAWz_7kPPbeoN5XQohmdQvgLcPFXJ-3kk5
+        Cookie pair: PREF=ID=bf5d0bb622fc0544:U=f3b005fc50a5d6e7:TM=1248148747:LM=1250937140:GM=1:S=JrvbEJK_1TdhMdJS
+        Cookie pair: NID=27=nBKmwWULTZsu7LjKEy9DazS3cvQEGC3qQJWZLVAdIo4X26oEbAcAqAyesnEZccqTF0l3F7q549rdZPw588xqiEGBAWz_7kPPbeoN5XQohmdQvgLcPFXJ-3kk5h9JX2gD
+    \r\n
+    [Full request URI: http://safebrowsing-cache.google.com/safebrowsing/rd/goog-malware-shavar_s_15361-15365.15361-15365.:]
+
+Frame 39: 651 bytes on wire (5208 bits), 651 bytes captured (5208 bits)
+Ethernet II, Src: 00:22:6b:45:1f:1b, Dst: 00:22:68:0d:ca:8f
+Internet Protocol Version 4, Src: 74.125.106.31, Dst: 192.168.1.100
+Transmission Control Protocol, Src Port: 80, Dst Port: 4331, Seq: 17521, Ack: 714, Len: 597
+[13 Reassembled TCP Segments (18117 bytes): #22(1460), #23(1460), #25(1460), #26(1460), #28(1460), #29(1460), #31(1460), #32(1460), #34(1460), #35(1460), #37(1460), #38(1460), #39(597)]
+Hypertext Transfer Protocol
+    HTTP/1.1 200 OK\r\n
+        Response Version: HTTP/1.1
+        Status Code: 200
+        [Status Code Description: OK]
+        Response Phrase: OK
+    Cache-Control: private,max-age=21600\r\n
+    Content-Type: application/vnd.google.safebrowsing-chunk\r\n
+    Expires: Sun, 20 Sep 2009 20:02:44 GMT\r\n
+    Date: Sun, 20 Sep 2009 20:43:01 GMT\r\n
+    Server: HTTP server (unknown)\r\n
+    Content-Length: 17872\r\n
+        [Content length: 17872]
+    \r\n
+    [Request in frame: 20]
+    [Time since request: 0.105464000 seconds]
+    [Request URI: /safebrowsing/rd/goog-malware-shavar_s_15361-15365.15361-15365.:]
+    [Full request URI: http://safebrowsing-cache.google.com/safebrowsing/rd/goog-malware-shavar_s_15361-15365.15361-15365.:]
+    File Data: 17872 bytes
+Media Type
+
+Frame 104: 709 bytes on wire (5672 bits), 709 bytes captured (5672 bits)
+Ethernet II, Src: 00:22:68:0d:ca:8f, Dst: 00:22:6b:45:1f:1b
+Internet Protocol Version 4, Src: 192.168.1.100, Dst: 74.125.91.113
+Transmission Control Protocol, Src Port: 4336, Dst Port: 80, Seq: 1, Ack: 1, Len: 655
+Hypertext Transfer Protocol
+    GET /generate_204 HTTP/1.1\r\n
+        Request Method: GET
+        Request URI: /generate_204
+        Request Version: HTTP/1.1
+    Host: clients1.google.com\r\n
+    User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.9.0.14) Gecko/2009082707 Firefox/3.0.14 (.NET CLR 3.5.30729)\r\n
+    Accept: image/png,image/*;q=0.8,*/*;q=0.5\r\n
+    Accept-Language: en-us,en;q=0.5\r\n
+    Accept-Encoding: gzip,deflate\r\n
+    Accept-Charset: ISO-8859-1,utf-8;q=0.7,*;q=0.7\r\n
+    Keep-Alive: 300\r\n
+    Connection: keep-alive\r\n
+    Referer: http://www.google.com/\r\n
+    […] Cookie: PREF=ID=bf5d0bb622fc0544:U=f3b005fc50a5d6e7:TM=1248148747:LM=1250937140:GM=1:S=JrvbEJK_1TdhMdJS; NID=27=nBKmwWULTZsu7LjKEy9DazS3cvQEGC3qQJWZLVAdIo4X26oEbAcAqAyesnEZccqTF0l3F7q549rdZPw588xqiEGBAWz_7kPPbeoN5XQohmdQvgLcPFXJ-3kk5
+        Cookie pair: PREF=ID=bf5d0bb622fc0544:U=f3b005fc50a5d6e7:TM=1248148747:LM=1250937140:GM=1:S=JrvbEJK_1TdhMdJS
+        Cookie pair: NID=27=nBKmwWULTZsu7LjKEy9DazS3cvQEGC3qQJWZLVAdIo4X26oEbAcAqAyesnEZccqTF0l3F7q549rdZPw588xqiEGBAWz_7kPPbeoN5XQohmdQvgLcPFXJ-3kk5h9JX2gD
+    \r\n
+    [Full request URI: http://clients1.google.com/generate_204]
+
+Frame 106: 179 bytes on wire (1432 bits), 179 bytes captured (1432 bits)
+Ethernet II, Src: 00:22:6b:45:1f:1b, Dst: 00:22:68:0d:ca:8f
+Internet Protocol Version 4, Src: 74.125.91.113, Dst: 192.168.1.100
+Transmission Control Protocol, Src Port: 80, Dst Port: 4336, Seq: 1, Ack: 656, Len: 125
+Hypertext Transfer Protocol
+    HTTP/1.1 204 No Content\r\n
+        Response Version: HTTP/1.1
+        Status Code: 204
+        [Status Code Description: No Content]
+        Response Phrase: No Content
+    Content-Length: 0\r\n
+        [Content length: 0]
+    Content-Type: text/html\r\n
+    Date: Sun, 20 Sep 2009 20:43:07 GMT\r\n
+    Server: GFE/2.0\r\n
+    \r\n
+    [Request in frame: 104]
+    [Time since request: 0.058514000 seconds]
+    [Request URI: /generate_204]
+    [Full request URI: http://clients1.google.com/generate_204]
+

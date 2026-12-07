@@ -1,0 +1,89 @@
+Linux 6.18.64
+TShark (Wireshark) 4.4.19.
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\    link/ether ee:f9:a1:b5:42:7c brd ff:ff:ff:ff:ff:ff
+
+$ ip -s neigh show
+172.26.88.1 dev eth0 lladdr 92:f6:ac:05:27:90  used 325/325/306probes 1 STALE 
+172.31.8.157 dev eth1 lladdr 36:f9:bb:47:e7:62  ref 1 used 665/0/665probes 4 REACHABLE 
+
+$ ip neigh show
+172.26.88.1 dev eth0 lladdr 92:f6:ac:05:27:90 STALE 
+172.31.8.157 dev eth1 lladdr 36:f9:bb:47:e7:62 REACHABLE 
+
+$ tshark -i eth0 -f "arp or tcp port 18765" -a duration:3
+Capturing on 'eth0'
+tshark: You do not have permission to capture on device "eth0".
+(socket: Operation not permitted)
+Please check to make sure you have sufficient permissions.
+
+On Debian and Debian derivatives such as Ubuntu, if you have installed Wireshark from a package, try running
+
+    sudo dpkg-reconfigure wireshark-common
+
+selecting "<Yes>" in response to the question
+
+    Should non-superusers be able to capture packets?
+
+adding yourself to the "wireshark" group by running
+
+    sudo usermod -a -G wireshark {your username}
+
+and then logging out and logging back in again.
+
+If you did not install Wireshark from a package, ensure that Dumpcap has the needed CAP_NET_RAW and CAP_NET_ADMIN capabilities by running 
+
+    sudo setcap cap_net_raw,cap_net_admin=ep {path/to/}dumpcap
+
+and then restarting Wireshark.
+0 packets captured
+
+$ ip -4 route get 172.26.91.242
+local 172.26.91.242 dev lo src 172.26.91.242 uid 1000 
+    cache <local> 
+
+$ python3 -m http.server 18765 --bind 172.26.91.242 --directory [临时目录]
+
+$ curl --noproxy "*" -v http://172.26.91.242:18765/lab10.txt
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.26.91.242:18765...
+* Connected to 172.26.91.242 (172.26.91.242) port 18765
+* using HTTP/1.x
+> GET /lab10.txt HTTP/1.1
+> Host: 172.26.91.242:18765
+> User-Agent: curl/8.14.1
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.12.14
+< Date: Mon, 07 Dec 2026 03:39:56 GMT
+< Content-type: text/plain
+< Content-Length: 18
+< Last-Modified: Mon, 07 Dec 2026 03:39:56 GMT
+< 
+{ [18 bytes data]
+100    18  100    18    0     0   5178      0 --:--:-- --:--:-- --:--:--  6000
+* shutting down connection #0
+Ethernet lab HTTP
+172.26.91.242 - - [07/Dec/2026 03:39:56] "GET /lab10.txt HTTP/1.1" 200 -
+
+$ cat /proc/sys/net/ipv4/neigh/eth0/{base_reachable_time_ms,gc_stale_time,delay_first_probe_time}
+30000
+60
+5
+
+用单个 TTL=1 UDP traceroute 探测观察网关缓存状态；不清除缓存。
+traceroute to 192.0.2.1 (192.0.2.1), 1 hops max, 60 byte packets
+ 1  172.26.88.1  0.227 ms
+采样 +0s
+172.26.88.1 lladdr 92:f6:ac:05:27:90  ref 1 used 0/326/0probes 1 DELAY 
+采样 +2s
+172.26.88.1 lladdr 92:f6:ac:05:27:90  ref 1 used 2/328/2probes 1 DELAY 
+采样 +4s
+172.26.88.1 lladdr 92:f6:ac:05:27:90  ref 1 used 4/330/4probes 1 DELAY 
+采样 +6s
+172.26.88.1 lladdr 92:f6:ac:05:27:90  ref 1 used 0/0/0probes 1 REACHABLE 
+采样 +8s
+172.26.88.1 lladdr 92:f6:ac:05:27:90  ref 1 used 2/2/2probes 1 REACHABLE 

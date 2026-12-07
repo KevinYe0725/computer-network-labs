@@ -1,0 +1,12 @@
+https://raw.githubusercontent.com/wlabatey/computer_networking_a_top_down_approach/da550ea6f9118c834643a63874e8c9c062324e9c/wireshark_labs/wireshark-traces.zip
+77a1b0b776a40384bd0d31f729bffbb658dbe12039470bc2b10af1d456ddc3e5  /tmp/wireshark-traces.zip
+083895b12e11923d435183f8eb52b3dfb808aca1fc342323f0cdf7edd8c93468  8 NAT抓包及分析实验/实验8-NAT实验结果/NAT_ISP_side.pcap
+59674b87f9f32a03f04d7057f05b4ae472581c93b16bcaa755ac0af22887fa43  8 NAT抓包及分析实验/实验8-NAT实验结果/NAT_home_side.pcap
+Debian 13.7
+TShark (Wireshark) 4.4.19.
+过滤：tcp.stream == 2（主连接），http && ip.addr == 64.233.169.104（Q2），frame.number in {20, 39, 104} / http.request_in == 104（加分）
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             172.26.91.242/22 fe80::ecf9:a1ff:feb5:427c/64 
+eth1             UP             172.31.8.158/28 fe80::605a:5dff:fee9:7304/64 
+unshare: cannot open /proc/self/uid_map: Read-only file system
+两个网卡属于现有云端网络，无法建立隔离 NAT 拓扑；离线分析两端原始教材抓包。

@@ -1,0 +1,66 @@
+
+$ strace -f -e trace=socket,setsockopt,sendto,sendmsg,recvmsg traceroute -4 -n -q 1 -N 1 -m 2 -w 1 192.0.2.1 56
+traceroute to 192.0.2.1 (192.0.2.1), 2 hops max, 56 byte packetssocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3
+setsockopt(3, SOL_IP, IP_MTU_DISCOVER, [0], 4) = 0
+setsockopt(3, SOL_SOCKET, SO_TIMESTAMP_OLD, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_RECVTTL, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_TTL, [1], 4)   = 0
+setsockopt(3, SOL_IP, IP_RECVERR, [1], 4) = 0
+sendto(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[", 28, 0, NULL, 0) = 28
+recvmsg(3, {msg_name={sa_family=AF_INET, sin_port=htons(33434), sin_addr=inet_addr("192.0.2.1")}, msg_namelen=28 => 16, msg_iov=[{iov_base="@ABCDEFGHIJKLMNOPQRSTUVWXYZ[", iov_len=1280}], msg_iovlen=1, msg_control=[{cmsg_len=32, cmsg_level=SOL_SOCKET, cmsg_type=SO_TIMESTAMP_OLD, cmsg_data={tv_sec=1796614352, tv_usec=354611}}, {cmsg_len=20, cmsg_level=SOL_IP, cmsg_type=IP_TTL, cmsg_data=[64]}, {cmsg_len=48, cmsg_level=SOL_IP, cmsg_type=IP_RECVERR, cmsg_data={ee_errno=113, ee_origin=2, ee_type=11, ee_code=0, ee_info=0, ee_data=0, offender={sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("172.26.88.1")}}}], msg_controllen=104, msg_flags=MSG_ERRQUEUE}, MSG_ERRQUEUE) = 28
+
+ 1  172.26.88.1  0.653 mssocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3
+setsockopt(3, SOL_IP, IP_MTU_DISCOVER, [0], 4) = 0
+setsockopt(3, SOL_SOCKET, SO_TIMESTAMP_OLD, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_RECVTTL, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_TTL, [2], 4)   = 0
+setsockopt(3, SOL_IP, IP_RECVERR, [1], 4) = 0
+sendto(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[", 28, 0, NULL, 0) = 28
+recvmsg(3, {msg_name={sa_family=AF_INET, sin_port=htons(33435), sin_addr=inet_addr("192.0.2.1")}, msg_namelen=28 => 16, msg_iov=[{iov_base="@ABCDEFGHIJKLMNOPQRSTUVWXYZ[", iov_len=1280}], msg_iovlen=1, msg_control=[{cmsg_len=32, cmsg_level=SOL_SOCKET, cmsg_type=SO_TIMESTAMP_OLD, cmsg_data={tv_sec=1796614352, tv_usec=355705}}, {cmsg_len=20, cmsg_level=SOL_IP, cmsg_type=IP_TTL, cmsg_data=[64]}, {cmsg_len=48, cmsg_level=SOL_IP, cmsg_type=IP_RECVERR, cmsg_data={ee_errno=111, ee_origin=2, ee_type=3, ee_code=3, ee_info=0, ee_data=0, offender={sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("172.26.88.1")}}}], msg_controllen=104, msg_flags=MSG_ERRQUEUE}, MSG_ERRQUEUE) = 28
+
+ 2  172.26.88.1  0.158 ms
++++ exited with 0 +++
+
+$ strace -f -e trace=socket,setsockopt,sendto,sendmsg,recvmsg traceroute -4 -n -q 1 -N 1 -m 2 -w 1 192.0.2.1 2000
+traceroute to 192.0.2.1 (192.0.2.1), 2 hops max, 2000 byte packetssocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3
+setsockopt(3, SOL_IP, IP_MTU_DISCOVER, [0], 4) = 0
+setsockopt(3, SOL_SOCKET, SO_TIMESTAMP_OLD, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_RECVTTL, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_TTL, [1], 4)   = 0
+setsockopt(3, SOL_IP, IP_RECVERR, [1], 4) = 0
+sendto(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"..., 1972, 0, NULL, 0) = 1972
+recvmsg(3, {msg_name={sa_family=AF_INET, sin_port=htons(33434), sin_addr=inet_addr("192.0.2.1")}, msg_namelen=28 => 16, msg_iov=[{iov_base="@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"..., iov_len=1280}], msg_iovlen=1, msg_control=[{cmsg_len=32, cmsg_level=SOL_SOCKET, cmsg_type=SO_TIMESTAMP_OLD, cmsg_data={tv_sec=1796614352, tv_usec=362996}}, {cmsg_len=20, cmsg_level=SOL_IP, cmsg_type=IP_TTL, cmsg_data=[64]}, {cmsg_len=48, cmsg_level=SOL_IP, cmsg_type=IP_RECVERR, cmsg_data={ee_errno=113, ee_origin=2, ee_type=11, ee_code=0, ee_info=0, ee_data=0, offender={sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("172.26.88.1")}}}], msg_controllen=104, msg_flags=MSG_ERRQUEUE}, MSG_ERRQUEUE) = 520
+
+ 1  172.26.88.1  0.461 mssocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3
+setsockopt(3, SOL_IP, IP_MTU_DISCOVER, [0], 4) = 0
+setsockopt(3, SOL_SOCKET, SO_TIMESTAMP_OLD, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_RECVTTL, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_TTL, [2], 4)   = 0
+setsockopt(3, SOL_IP, IP_RECVERR, [1], 4) = 0
+sendto(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"..., 1972, 0, NULL, 0) = 1972
+recvmsg(3, {msg_name={sa_family=AF_INET, sin_port=htons(33435), sin_addr=inet_addr("192.0.2.1")}, msg_namelen=28 => 16, msg_iov=[{iov_base="@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"..., iov_len=1280}], msg_iovlen=1, msg_control=[{cmsg_len=32, cmsg_level=SOL_SOCKET, cmsg_type=SO_TIMESTAMP_OLD, cmsg_data={tv_sec=1796614352, tv_usec=363643}}, {cmsg_len=20, cmsg_level=SOL_IP, cmsg_type=IP_TTL, cmsg_data=[64]}, {cmsg_len=48, cmsg_level=SOL_IP, cmsg_type=IP_RECVERR, cmsg_data={ee_errno=111, ee_origin=2, ee_type=3, ee_code=3, ee_info=0, ee_data=0, offender={sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("172.26.88.1")}}}], msg_controllen=104, msg_flags=MSG_ERRQUEUE}, MSG_ERRQUEUE) = 520
+
+ 2  172.26.88.1  0.156 ms
++++ exited with 0 +++
+
+$ strace -f -e trace=socket,setsockopt,sendto,sendmsg,recvmsg traceroute -4 -n -q 1 -N 1 -m 2 -w 1 192.0.2.1 3500
+traceroute to 192.0.2.1 (192.0.2.1), 2 hops max, 3500 byte packetssocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3
+setsockopt(3, SOL_IP, IP_MTU_DISCOVER, [0], 4) = 0
+setsockopt(3, SOL_SOCKET, SO_TIMESTAMP_OLD, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_RECVTTL, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_TTL, [1], 4)   = 0
+setsockopt(3, SOL_IP, IP_RECVERR, [1], 4) = 0
+sendto(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"..., 3472, 0, NULL, 0) = 3472
+recvmsg(3, {msg_name={sa_family=AF_INET, sin_port=htons(33434), sin_addr=inet_addr("192.0.2.1")}, msg_namelen=28 => 16, msg_iov=[{iov_base="@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"..., iov_len=1280}], msg_iovlen=1, msg_control=[{cmsg_len=32, cmsg_level=SOL_SOCKET, cmsg_type=SO_TIMESTAMP_OLD, cmsg_data={tv_sec=1796614352, tv_usec=370583}}, {cmsg_len=20, cmsg_level=SOL_IP, cmsg_type=IP_TTL, cmsg_data=[64]}, {cmsg_len=48, cmsg_level=SOL_IP, cmsg_type=IP_RECVERR, cmsg_data={ee_errno=113, ee_origin=2, ee_type=11, ee_code=0, ee_info=0, ee_data=0, offender={sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("172.26.88.1")}}}], msg_controllen=104, msg_flags=MSG_ERRQUEUE}, MSG_ERRQUEUE) = 520
+
+ 1  172.26.88.1  0.372 mssocket(AF_INET, SOCK_DGRAM, IPPROTO_UDP) = 3
+setsockopt(3, SOL_IP, IP_MTU_DISCOVER, [0], 4) = 0
+setsockopt(3, SOL_SOCKET, SO_TIMESTAMP_OLD, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_RECVTTL, [1], 4) = 0
+setsockopt(3, SOL_IP, IP_TTL, [2], 4)   = 0
+setsockopt(3, SOL_IP, IP_RECVERR, [1], 4) = 0
+sendto(3, "@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"..., 3472, 0, NULL, 0) = 3472
+recvmsg(3, {msg_name={sa_family=AF_INET, sin_port=htons(33435), sin_addr=inet_addr("192.0.2.1")}, msg_namelen=28 => 16, msg_iov=[{iov_base="@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_"..., iov_len=1280}], msg_iovlen=1, msg_control=[{cmsg_len=32, cmsg_level=SOL_SOCKET, cmsg_type=SO_TIMESTAMP_OLD, cmsg_data={tv_sec=1796614352, tv_usec=371283}}, {cmsg_len=20, cmsg_level=SOL_IP, cmsg_type=IP_TTL, cmsg_data=[64]}, {cmsg_len=48, cmsg_level=SOL_IP, cmsg_type=IP_RECVERR, cmsg_data={ee_errno=111, ee_origin=2, ee_type=3, ee_code=3, ee_info=0, ee_data=0, offender={sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("172.26.88.1")}}}], msg_controllen=104, msg_flags=MSG_ERRQUEUE}, MSG_ERRQUEUE) = 520
+
+ 2  172.26.88.1  0.158 ms
++++ exited with 0 +++

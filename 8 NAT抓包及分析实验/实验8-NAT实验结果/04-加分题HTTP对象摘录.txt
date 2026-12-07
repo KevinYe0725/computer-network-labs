@@ -1,0 +1,14 @@
+教材 NAT_home_side.pcap，TShark 4.4.19 离线对象重组
+命令：tshark -n -r NAT_home_side.pcap --export-objects http,[临时目录] -q
+
+1.572315 s GET（帧20），重组响应帧39；二进制响应中五个删减块的头
+格式：s:块编号:哈希前缀字节数:紧随的原始记录区字节数
+s:15361:4:5557
+s:15362:4:4383
+s:15363:4:31
+s:15364:4:5368
+s:15365:4:2460
+
+主页脚本 Q6MZP2n6D9M.js 的请求帧75和重组响应帧92
+(new Image).src="http://clients1.google.com/generate_204";
+随后 GET 帧104，204 No Content 帧106。

@@ -1,0 +1,52 @@
+13.7
+Linux 6.18.64
+TShark (Wireshark) 4.4.19.
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000\    link/ether ee:f9:a1:b5:42:7c brd ff:ff:ff:ff:ff:ff
+default via 172.26.88.1 dev eth0 
+172.26.88.0/22 dev eth0 proto kernel scope link src 172.26.91.242 
+172.31.8.144/28 dev eth1 proto kernel scope link src 172.31.8.158 
+192.0.2.1 via 172.26.88.1 dev eth0 src 172.26.91.242 uid 1000 
+    cache 
+
+$ tshark -i eth0 -f "ip and (icmp or udp)" -a duration:12 -w ...
+Capturing on 'eth0'
+tshark: You do not have permission to capture on device "eth0".
+(socket: Operation not permitted)
+Please check to make sure you have sufficient permissions.
+
+On Debian and Debian derivatives such as Ubuntu, if you have installed Wireshark from a package, try running
+
+    sudo dpkg-reconfigure wireshark-common
+
+selecting "<Yes>" in response to the question
+
+    Should non-superusers be able to capture packets?
+
+adding yourself to the "wireshark" group by running
+
+    sudo usermod -a -G wireshark {your username}
+
+and then logging out and logging back in again.
+
+If you did not install Wireshark from a package, ensure that Dumpcap has the needed CAP_NET_RAW and CAP_NET_ADMIN capabilities by running 
+
+    sudo setcap cap_net_raw,cap_net_admin=ep {path/to/}dumpcap
+
+and then restarting Wireshark.
+0 packets captured
+抓包退出码 1
+
+$ traceroute -4 -n -q 1 -N 1 -m 2 -w 1 192.0.2.1 56
+traceroute to 192.0.2.1 (192.0.2.1), 2 hops max, 56 byte packets
+ 1  172.26.88.1  0.831 ms
+ 2  172.26.88.1  0.127 ms
+
+$ traceroute -4 -n -q 1 -N 1 -m 2 -w 1 192.0.2.1 2000
+traceroute to 192.0.2.1 (192.0.2.1), 2 hops max, 2000 byte packets
+ 1  172.26.88.1  0.242 ms
+ 2  172.26.88.1  0.131 ms
+
+$ traceroute -4 -n -q 1 -N 1 -m 2 -w 1 192.0.2.1 3500
+traceroute to 192.0.2.1 (192.0.2.1), 2 hops max, 3500 byte packets
+ 1  172.26.88.1  0.195 ms
+ 2  172.26.88.1  0.132 ms
