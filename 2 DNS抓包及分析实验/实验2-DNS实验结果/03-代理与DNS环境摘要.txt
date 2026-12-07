@@ -1,0 +1,7 @@
+读取时间: 2026-10-31T14:11:49.179054+08:00
+配置字段摘录，不包含其他代理配置
+tun.dns-hijack: any:53
+tun.enable: true
+dns.enable: true
+dns.enhanced-mode: fake-ip
+dns.fake-ip-range: 198.18.0.1/16

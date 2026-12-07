@@ -1,0 +1,103 @@
+
+=== 01-hdu-A 2026-10-31T14:12:57.503331+08:00 ===
+$ nslookup -timeout=3 -retry=1 www.hdu.edu.cn
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+Name:	www.hdu.edu.cn
+Address: 198.18.2.205
+
+[exit 0]
+已按本实验查询名筛选并另存: 01-hdu-A.pcapng
+帧号|接口|源IP|目的IP|源端口|目的端口|ID|响应|查询名|类型|回答数|摘要
+1|utun1024|198.18.0.1|114.114.114.114|52123|53|0x8c59|False|www.hdu.edu.cn|1|0|Standard query 0x8c59 A www.hdu.edu.cn
+2|utun1024|114.114.114.114|198.18.0.1|53|52123|0x8c59|True|www.hdu.edu.cn|1|1|Standard query response 0x8c59 A www.hdu.edu.cn A 198.18.2.205
+
+=== 02-ox-NS 2026-10-31T14:13:00.426873+08:00 ===
+$ nslookup -timeout=3 -retry=1 -type=NS ox.ac.uk
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+ox.ac.uk	nameserver = dns1.ox.ac.uk.
+ox.ac.uk	nameserver = dns2.ox.ac.uk.
+ox.ac.uk	nameserver = auth6.dns.ox.ac.uk.
+ox.ac.uk	nameserver = auth5.dns.ox.ac.uk.
+ox.ac.uk	nameserver = auth4.dns.ox.ac.uk.
+ox.ac.uk	nameserver = dns0.ox.ac.uk.
+
+[exit 0]
+已按本实验查询名筛选并另存: 02-ox-NS.pcapng
+帧号|接口|源IP|目的IP|源端口|目的端口|ID|响应|查询名|类型|回答数|摘要
+1|utun1024|198.18.0.1|114.114.114.114|61585|53|0x00dd|False|ox.ac.uk|2|0|Standard query 0x00dd NS ox.ac.uk
+2|utun1024|114.114.114.114|198.18.0.1|53|61585|0x00dd|True|ox.ac.uk|2|6|Standard query response 0x00dd NS ox.ac.uk NS dns1.ox.ac.uk NS dns2.ox.ac.uk NS auth6.dns.ox.ac.uk NS auth5.dns.ox.ac.uk NS auth4.dns.ox.ac.uk NS dns0.ox.ac.uk
+
+=== 03-yahoo-MX-via-ox 2026-10-31T14:13:03.339395+08:00 ===
+$ nslookup -timeout=3 -retry=1 -type=MX yahoo.com dns1.ox.ac.uk
+Server:		dns1.ox.ac.uk
+Address:	198.18.2.212#53
+
+yahoo.com	mail exchanger = 1 mta6.am0.yahoodns.net.
+yahoo.com	mail exchanger = 1 mta5.am0.yahoodns.net.
+yahoo.com	mail exchanger = 1 mta7.am0.yahoodns.net.
+
+[exit 0]
+已按本实验查询名筛选并另存: 03-yahoo-MX-via-ox.pcapng
+帧号|接口|源IP|目的IP|源端口|目的端口|ID|响应|查询名|类型|回答数|摘要
+1|utun1024|198.18.0.1|114.114.114.114|53232|53|0x390e|False|dns1.ox.ac.uk|1|0|Standard query 0x390e A dns1.ox.ac.uk
+2|utun1024|198.18.0.1|114.114.114.114|49720|53|0xfea9|False|dns1.ox.ac.uk|28|0|Standard query 0xfea9 AAAA dns1.ox.ac.uk
+3|utun1024|114.114.114.114|198.18.0.1|53|53232|0x390e|True|dns1.ox.ac.uk|1|1|Standard query response 0x390e A dns1.ox.ac.uk A 198.18.2.212
+4|utun1024|114.114.114.114|198.18.0.1|53|49720|0xfea9|True|dns1.ox.ac.uk|28|1|Standard query response 0xfea9 AAAA dns1.ox.ac.uk AAAA 2001:2::aa
+5|utun1024|198.18.0.1|198.18.2.212|60240|53|0x8cb5|False|yahoo.com|15|0|Standard query 0x8cb5 MX yahoo.com
+6|utun1024|198.18.2.212|198.18.0.1|53|60240|0x8cb5|True|yahoo.com|15|3|Standard query response 0x8cb5 MX yahoo.com MX 1 mta6.am0.yahoodns.net MX 1 mta5.am0.yahoodns.net MX 1 mta7.am0.yahoodns.net
+
+=== 11-mit-A 2026-10-31T14:13:06.319593+08:00 ===
+$ nslookup -timeout=3 -retry=1 www.mit.edu
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+Name:	www.mit.edu
+Address: 198.18.2.213
+
+[exit 0]
+已按本实验查询名筛选并另存: 11-mit-A.pcapng
+帧号|接口|源IP|目的IP|源端口|目的端口|ID|响应|查询名|类型|回答数|摘要
+1|utun1024|198.18.0.1|114.114.114.114|54529|53|0x3ede|False|www.mit.edu|1|0|Standard query 0x3ede A www.mit.edu
+2|utun1024|114.114.114.114|198.18.0.1|53|54529|0x3ede|True|www.mit.edu|1|1|Standard query response 0x3ede A www.mit.edu A 198.18.2.213
+
+=== 16-mit-NS 2026-10-31T14:13:09.219452+08:00 ===
+$ nslookup -timeout=3 -retry=1 -type=NS mit.edu
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+mit.edu	nameserver = use5.akam.net.
+mit.edu	nameserver = ns1-37.akam.net.
+mit.edu	nameserver = use2.akam.net.
+mit.edu	nameserver = asia1.akam.net.
+mit.edu	nameserver = eur5.akam.net.
+mit.edu	nameserver = asia2.akam.net.
+mit.edu	nameserver = usw2.akam.net.
+mit.edu	nameserver = ns1-173.akam.net.
+
+[exit 0]
+已按本实验查询名筛选并另存: 16-mit-NS.pcapng
+帧号|接口|源IP|目的IP|源端口|目的端口|ID|响应|查询名|类型|回答数|摘要
+1|utun1024|198.18.0.1|114.114.114.114|60065|53|0x8f07|False|mit.edu|2|0|Standard query 0x8f07 NS mit.edu
+2|utun1024|114.114.114.114|198.18.0.1|53|60065|0x8f07|True|mit.edu|2|8|Standard query response 0x8f07 NS mit.edu NS use5.akam.net NS ns1-37.akam.net NS use2.akam.net NS asia1.akam.net NS eur5.akam.net NS asia2.akam.net NS usw2.akam.net NS ns1-173.akam.net
+
+=== 20-aiit-A-via-bitsy 2026-10-31T14:13:12.121252+08:00 ===
+$ nslookup -timeout=3 -retry=1 www.aiit.or.kr bitsy.mit.edu
+Server:		bitsy.mit.edu
+Address:	198.18.2.206#53
+
+Name:	www.aiit.or.kr
+Address: 198.18.2.207
+
+[exit 0]
+已按本实验查询名筛选并另存: 20-aiit-A-via-bitsy.pcapng
+帧号|接口|源IP|目的IP|源端口|目的端口|ID|响应|查询名|类型|回答数|摘要
+1|utun1024|198.18.0.1|114.114.114.114|65200|53|0x3d8f|False|bitsy.mit.edu|1|0|Standard query 0x3d8f A bitsy.mit.edu
+2|utun1024|198.18.0.1|114.114.114.114|54368|53|0x9660|False|bitsy.mit.edu|28|0|Standard query 0x9660 AAAA bitsy.mit.edu
+3|utun1024|114.114.114.114|198.18.0.1|53|65200|0x3d8f|True|bitsy.mit.edu|1|1|Standard query response 0x3d8f A bitsy.mit.edu A 198.18.2.206
+4|utun1024|114.114.114.114|198.18.0.1|53|54368|0x9660|True|bitsy.mit.edu|28|1|Standard query response 0x9660 AAAA bitsy.mit.edu AAAA 2001:2::ae
+5|utun1024|198.18.0.1|198.18.2.206|63616|53|0x25c6|False|www.aiit.or.kr|1|0|Standard query 0x25c6 A www.aiit.or.kr
+6|utun1024|198.18.2.206|198.18.0.1|53|63616|0x25c6|True|www.aiit.or.kr|1|1|Standard query response 0x25c6 A www.aiit.or.kr A 198.18.2.207

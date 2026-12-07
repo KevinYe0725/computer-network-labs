@@ -1,0 +1,17 @@
+TShark 实际报文字段摘录  问题 2  牛津大学 NS
+原始报文文件: 02-ox-NS.pcapng
+筛选条件: dns
+
+Frame 1  QUERY  NS ox.ac.uk  ID=0x00dd
+UDP 198.18.0.1:61585 -> 114.114.114.114:53
+Answer RRs=0  Additional RRs=0
+
+Frame 2  RESPONSE  NS ox.ac.uk  ID=0x00dd
+UDP 114.114.114.114:53 -> 198.18.0.1:61585
+Answer RRs=6  Additional RRs=0
+NS: dns1.ox.ac.uk
+    dns2.ox.ac.uk
+    auth6.dns.ox.ac.uk
+    auth5.dns.ox.ac.uk
+    auth4.dns.ox.ac.uk
+    dns0.ox.ac.uk

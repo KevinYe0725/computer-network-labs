@@ -1,0 +1,22 @@
+TShark 实际报文字段摘录  问题 3  指定牛津 DNS 查询 Yahoo MX
+原始报文文件: 03-yahoo-MX-via-ox.pcapng
+筛选条件: frame.number == 3 || frame.number == 5 || frame.number == 6
+
+Frame 3  RESPONSE  A dns1.ox.ac.uk  ID=0x390e
+UDP 114.114.114.114:53 -> 198.18.0.1:53232
+Answer RRs=1  Additional RRs=0
+A: 198.18.2.212
+
+Frame 5  QUERY  MX yahoo.com  ID=0x8cb5
+UDP 198.18.0.1:60240 -> 198.18.2.212:53
+Answer RRs=0  Additional RRs=0
+
+Frame 6  RESPONSE  MX yahoo.com  ID=0x8cb5
+UDP 198.18.2.212:53 -> 198.18.0.1:60240
+Answer RRs=3  Additional RRs=0
+MX: mta6.am0.yahoodns.net
+    mta5.am0.yahoodns.net
+    mta7.am0.yahoodns.net
+
+dns1.ox.ac.uk 的 198.18.2.212 是代理返回的虚拟地址。
+外部 DoH 查询 dns1.ox.ac.uk 的 A 记录：129.67.1.191。

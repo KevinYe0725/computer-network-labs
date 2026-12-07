@@ -1,0 +1,15 @@
+TShark 实际报文字段摘录  问题 1  杭电域名查询
+原始报文文件: 01-hdu-A.pcapng
+筛选条件: dns
+
+Frame 1  QUERY  A www.hdu.edu.cn  ID=0x8c59
+UDP 198.18.0.1:52123 -> 114.114.114.114:53
+Answer RRs=0  Additional RRs=0
+
+Frame 2  RESPONSE  A www.hdu.edu.cn  ID=0x8c59
+UDP 114.114.114.114:53 -> 198.18.0.1:52123
+Answer RRs=1  Additional RRs=0
+A: 198.18.2.205
+
+外部 DoH 对照：www.hdu.edu.cn -> www.split.hdu.edu.cn -> 218.75.123.179。
+本机返回的 198.18.2.205 属于 Fake-IP 地址池。

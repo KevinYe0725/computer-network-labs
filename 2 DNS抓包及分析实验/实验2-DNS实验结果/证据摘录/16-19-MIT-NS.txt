@@ -1,0 +1,19 @@
+TShark 实际报文字段摘录  问题 16 至 19  mit.edu NS
+原始报文文件: 16-mit-NS.pcapng
+筛选条件: dns
+
+Frame 1  QUERY  NS mit.edu  ID=0x8f07
+UDP 198.18.0.1:60065 -> 114.114.114.114:53
+Answer RRs=0  Additional RRs=0
+
+Frame 2  RESPONSE  NS mit.edu  ID=0x8f07
+UDP 114.114.114.114:53 -> 198.18.0.1:60065
+Answer RRs=8  Additional RRs=0
+NS: use5.akam.net
+    ns1-37.akam.net
+    use2.akam.net
+    asia1.akam.net
+    eur5.akam.net
+    asia2.akam.net
+    usw2.akam.net
+    ns1-173.akam.net

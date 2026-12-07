@@ -1,0 +1,560 @@
+Frame 15: Packet, 86 bytes on wire (688 bits), 86 bytes captured (688 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Sep  1, 2004 05:06:12.186083000 CST
+    UTC Arrival Time: Aug 31, 2004 21:06:12.186083000 UTC
+    Epoch Arrival Time: 1093986372.186083000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 11.000 microseconds]
+    [Time since reference or first frame: 4.951232000 seconds]
+    Frame Number: 15
+    Frame Length: 86 bytes (688 bits)
+    Capture Length: 86 bytes (688 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:dns]
+    Character encoding: ASCII (0)
+Ethernet II, Src: IBM_10:60:99 (00:09:6b:10:60:99), Dst: All-HSRP-routers_00 (00:00:0c:07:ac:00)
+    Destination: All-HSRP-routers_00 (00:00:0c:07:ac:00)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: IBM_10:60:99 (00:09:6b:10:60:99)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 5]
+Internet Protocol Version 4, Src: 128.238.38.160, Dst: 128.238.29.22
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 72
+    Identification: 0x27a1 (10145)
+    000. .... = Flags: 0x0
+        0... .... = Reserved bit: Not set
+        .0.. .... = Don't fragment: Not set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 128
+    Protocol: UDP (17)
+    Header Checksum: 0xcd71 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 128.238.38.160
+    Destination Address: 128.238.29.22
+    [Stream index: 1]
+User Datagram Protocol, Src Port: 3740, Dst Port: 53
+    Source Port: 3740
+    Destination Port: 53
+    Length: 52
+    Checksum: 0xc493 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 1]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (44 bytes)
+Domain Name System (query)
+    Transaction ID: 0x0001
+    Flags: 0x0100 Standard query
+        0... .... .... .... = Response: Message is a query
+        .000 0... .... .... = Opcode: Standard query (0)
+        .... ..0. .... .... = Truncated: Message is not truncated
+        .... ...1 .... .... = Recursion desired: Do query recursively
+        .... .... .0.. .... = Z: reserved (0)
+        .... .... ...0 .... = Non-authenticated data: Unacceptable
+    Questions: 1
+    Answer RRs: 0
+    Authority RRs: 0
+    Additional RRs: 0
+    Queries
+        22.29.238.128.in-addr.arpa: type PTR, class IN
+            Name: 22.29.238.128.in-addr.arpa
+            [Name Length: 26]
+            [Label Count: 6]
+            Type: PTR (12) (domain name PoinTeR)
+            Class: IN (0x0001)
+
+Frame 16: Packet, 118 bytes on wire (944 bits), 118 bytes captured (944 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Sep  1, 2004 05:06:12.186489000 CST
+    UTC Arrival Time: Aug 31, 2004 21:06:12.186489000 UTC
+    Epoch Arrival Time: 1093986372.186489000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 406.000 microseconds]
+    [Time delta from previous displayed frame: 406.000 microseconds]
+    [Time since reference or first frame: 4.951638000 seconds]
+    Frame Number: 16
+    Frame Length: 118 bytes (944 bits)
+    Capture Length: 118 bytes (944 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:dns]
+    Character encoding: ASCII (0)
+Ethernet II, Src: Cisco_83:e4:54 (00:b0:8e:83:e4:54), Dst: IBM_10:60:99 (00:09:6b:10:60:99)
+    Destination: IBM_10:60:99 (00:09:6b:10:60:99)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: Cisco_83:e4:54 (00:b0:8e:83:e4:54)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 6]
+Internet Protocol Version 4, Src: 128.238.29.22, Dst: 128.238.38.160
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 104
+    Identification: 0xb50b (46347)
+    000. .... = Flags: 0x0
+        0... .... = Reserved bit: Not set
+        .0.. .... = Don't fragment: Not set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 126
+    Protocol: UDP (17)
+    Header Checksum: 0x41e7 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 128.238.29.22
+    Destination Address: 128.238.38.160
+    [Stream index: 1]
+User Datagram Protocol, Src Port: 53, Dst Port: 3740
+    Source Port: 53
+    Destination Port: 3740
+    Length: 84
+    Checksum: 0x2539 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 1]
+    [Stream Packet Number: 2]
+    [Timestamps]
+        [Time since first frame: 406.000 microseconds]
+        [Time since previous frame: 406.000 microseconds]
+    UDP payload (76 bytes)
+Domain Name System (response)
+    Transaction ID: 0x0001
+    Flags: 0x8580 Standard query response, No error
+        1... .... .... .... = Response: Message is a response
+        .000 0... .... .... = Opcode: Standard query (0)
+        .... .1.. .... .... = Authoritative: Server is an authority for domain
+        .... ..0. .... .... = Truncated: Message is not truncated
+        .... ...1 .... .... = Recursion desired: Do query recursively
+        .... .... 1... .... = Recursion available: Server can do recursive queries
+        .... .... .0.. .... = Z: reserved (0)
+        .... .... ..0. .... = Answer authenticated: Answer/authority portion was not authenticated by the server
+        .... .... ...0 .... = Non-authenticated data: Unacceptable
+        .... .... .... 0000 = Reply code: No error (0)
+    Questions: 1
+    Answer RRs: 1
+    Authority RRs: 0
+    Additional RRs: 0
+    Queries
+        22.29.238.128.in-addr.arpa: type PTR, class IN
+            Name: 22.29.238.128.in-addr.arpa
+            [Name Length: 26]
+            [Label Count: 6]
+            Type: PTR (12) (domain name PoinTeR)
+            Class: IN (0x0001)
+    Answers
+        22.29.238.128.in-addr.arpa: type PTR, class IN, dns-prime.poly.edu
+            Name: 22.29.238.128.in-addr.arpa
+            Type: PTR (12) (domain name PoinTeR)
+            Class: IN (0x0001)
+            Time to live: 3600 (1 hour)
+            Data length: 20
+            Domain Name: dns-prime.poly.edu
+    [Request In: 15]
+    [Time: 406.000 microseconds]
+
+Frame 17: Packet, 80 bytes on wire (640 bits), 80 bytes captured (640 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Sep  1, 2004 05:06:12.187422000 CST
+    UTC Arrival Time: Aug 31, 2004 21:06:12.187422000 UTC
+    Epoch Arrival Time: 1093986372.187422000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 933.000 microseconds]
+    [Time delta from previous displayed frame: 933.000 microseconds]
+    [Time since reference or first frame: 4.952571000 seconds]
+    Frame Number: 17
+    Frame Length: 80 bytes (640 bits)
+    Capture Length: 80 bytes (640 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:dns]
+    Character encoding: ASCII (0)
+Ethernet II, Src: IBM_10:60:99 (00:09:6b:10:60:99), Dst: All-HSRP-routers_00 (00:00:0c:07:ac:00)
+    Destination: All-HSRP-routers_00 (00:00:0c:07:ac:00)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: IBM_10:60:99 (00:09:6b:10:60:99)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 5]
+Internet Protocol Version 4, Src: 128.238.38.160, Dst: 128.238.29.22
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 66
+    Identification: 0x27a2 (10146)
+    000. .... = Flags: 0x0
+        0... .... = Reserved bit: Not set
+        .0.. .... = Don't fragment: Not set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 128
+    Protocol: UDP (17)
+    Header Checksum: 0xcd76 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 128.238.38.160
+    Destination Address: 128.238.29.22
+    [Stream index: 1]
+User Datagram Protocol, Src Port: 3741, Dst Port: 53
+    Source Port: 3741
+    Destination Port: 53
+    Length: 46
+    Checksum: 0x9339 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 2]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (38 bytes)
+Domain Name System (query)
+    Transaction ID: 0x0002
+    Flags: 0x0100 Standard query
+        0... .... .... .... = Response: Message is a query
+        .000 0... .... .... = Opcode: Standard query (0)
+        .... ..0. .... .... = Truncated: Message is not truncated
+        .... ...1 .... .... = Recursion desired: Do query recursively
+        .... .... .0.. .... = Z: reserved (0)
+        .... .... ...0 .... = Non-authenticated data: Unacceptable
+    Questions: 1
+    Answer RRs: 0
+    Authority RRs: 0
+    Additional RRs: 0
+    Queries
+        www.mit.edu.poly.edu: type A, class IN
+            Name: www.mit.edu.poly.edu
+            [Name Length: 20]
+            [Label Count: 5]
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+
+Frame 18: Packet, 139 bytes on wire (1112 bits), 139 bytes captured (1112 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Sep  1, 2004 05:06:12.187804000 CST
+    UTC Arrival Time: Aug 31, 2004 21:06:12.187804000 UTC
+    Epoch Arrival Time: 1093986372.187804000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 382.000 microseconds]
+    [Time delta from previous displayed frame: 382.000 microseconds]
+    [Time since reference or first frame: 4.952953000 seconds]
+    Frame Number: 18
+    Frame Length: 139 bytes (1112 bits)
+    Capture Length: 139 bytes (1112 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:dns]
+    Character encoding: ASCII (0)
+Ethernet II, Src: Cisco_83:e4:54 (00:b0:8e:83:e4:54), Dst: IBM_10:60:99 (00:09:6b:10:60:99)
+    Destination: IBM_10:60:99 (00:09:6b:10:60:99)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: Cisco_83:e4:54 (00:b0:8e:83:e4:54)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 6]
+Internet Protocol Version 4, Src: 128.238.29.22, Dst: 128.238.38.160
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 125
+    Identification: 0xb50c (46348)
+    000. .... = Flags: 0x0
+        0... .... = Reserved bit: Not set
+        .0.. .... = Don't fragment: Not set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 126
+    Protocol: UDP (17)
+    Header Checksum: 0x41d1 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 128.238.29.22
+    Destination Address: 128.238.38.160
+    [Stream index: 1]
+User Datagram Protocol, Src Port: 53, Dst Port: 3741
+    Source Port: 53
+    Destination Port: 3741
+    Length: 105
+    Checksum: 0xadda [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 2]
+    [Stream Packet Number: 2]
+    [Timestamps]
+        [Time since first frame: 382.000 microseconds]
+        [Time since previous frame: 382.000 microseconds]
+    UDP payload (97 bytes)
+Domain Name System (response)
+    Transaction ID: 0x0002
+    Flags: 0x8583 Standard query response, No such name
+        1... .... .... .... = Response: Message is a response
+        .000 0... .... .... = Opcode: Standard query (0)
+        .... .1.. .... .... = Authoritative: Server is an authority for domain
+        .... ..0. .... .... = Truncated: Message is not truncated
+        .... ...1 .... .... = Recursion desired: Do query recursively
+        .... .... 1... .... = Recursion available: Server can do recursive queries
+        .... .... .0.. .... = Z: reserved (0)
+        .... .... ..0. .... = Answer authenticated: Answer/authority portion was not authenticated by the server
+        .... .... ...0 .... = Non-authenticated data: Unacceptable
+        .... .... .... 0011 = Reply code: No such name (3)
+    Questions: 1
+    Answer RRs: 0
+    Authority RRs: 1
+    Additional RRs: 0
+    Queries
+        www.mit.edu.poly.edu: type A, class IN
+            Name: www.mit.edu.poly.edu
+            [Name Length: 20]
+            [Label Count: 5]
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+    Authoritative nameservers
+        poly.edu: type SOA, class IN, mname dns-prime.poly.edu
+            Name: poly.edu
+            Type: SOA (6) (Start Of a zone of Authority)
+            Class: IN (0x0001)
+            Time to live: 3600 (1 hour)
+            Data length: 39
+            Primary name server: dns-prime.poly.edu
+            Responsible authority's mailbox: admin
+            [Responsible authority's mailbox name: admin]
+            Serial Number: 204502
+            Refresh Interval: 1800 (30 minutes)
+            Retry Interval: 900 (15 minutes)
+            Expire limit: 604800 (7 days)
+            Minimum TTL: 900 (15 minutes)
+    [Request In: 17]
+    [Time: 382.000 microseconds]
+
+Frame 19: Packet, 71 bytes on wire (568 bits), 71 bytes captured (568 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Sep  1, 2004 05:06:12.188023000 CST
+    UTC Arrival Time: Aug 31, 2004 21:06:12.188023000 UTC
+    Epoch Arrival Time: 1093986372.188023000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 219.000 microseconds]
+    [Time delta from previous displayed frame: 219.000 microseconds]
+    [Time since reference or first frame: 4.953172000 seconds]
+    Frame Number: 19
+    Frame Length: 71 bytes (568 bits)
+    Capture Length: 71 bytes (568 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:dns]
+    Character encoding: ASCII (0)
+Ethernet II, Src: IBM_10:60:99 (00:09:6b:10:60:99), Dst: All-HSRP-routers_00 (00:00:0c:07:ac:00)
+    Destination: All-HSRP-routers_00 (00:00:0c:07:ac:00)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: IBM_10:60:99 (00:09:6b:10:60:99)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 5]
+Internet Protocol Version 4, Src: 128.238.38.160, Dst: 128.238.29.22
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 57
+    Identification: 0x27a3 (10147)
+    000. .... = Flags: 0x0
+        0... .... = Reserved bit: Not set
+        .0.. .... = Don't fragment: Not set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 128
+    Protocol: UDP (17)
+    Header Checksum: 0xcd7e [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 128.238.38.160
+    Destination Address: 128.238.29.22
+    [Stream index: 1]
+User Datagram Protocol, Src Port: 3742, Dst Port: 53
+    Source Port: 3742
+    Destination Port: 53
+    Length: 37
+    Checksum: 0x5890 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 3]
+    [Stream Packet Number: 1]
+    [Timestamps]
+        [Time since first frame: 0.000000000 seconds]
+        [Time since previous frame: 0.000000000 seconds]
+    UDP payload (29 bytes)
+Domain Name System (query)
+    Transaction ID: 0x0003
+    Flags: 0x0100 Standard query
+        0... .... .... .... = Response: Message is a query
+        .000 0... .... .... = Opcode: Standard query (0)
+        .... ..0. .... .... = Truncated: Message is not truncated
+        .... ...1 .... .... = Recursion desired: Do query recursively
+        .... .... .0.. .... = Z: reserved (0)
+        .... .... ...0 .... = Non-authenticated data: Unacceptable
+    Questions: 1
+    Answer RRs: 0
+    Authority RRs: 0
+    Additional RRs: 0
+    Queries
+        www.mit.edu: type A, class IN
+            Name: www.mit.edu
+            [Name Length: 11]
+            [Label Count: 3]
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+
+Frame 20: Packet, 196 bytes on wire (1568 bits), 196 bytes captured (1568 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Sep  1, 2004 05:06:12.204780000 CST
+    UTC Arrival Time: Aug 31, 2004 21:06:12.204780000 UTC
+    Epoch Arrival Time: 1093986372.204780000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 16.757000 milliseconds]
+    [Time delta from previous displayed frame: 16.757000 milliseconds]
+    [Time since reference or first frame: 4.969929000 seconds]
+    Frame Number: 20
+    Frame Length: 196 bytes (1568 bits)
+    Capture Length: 196 bytes (1568 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:udp:dns]
+    Character encoding: ASCII (0)
+Ethernet II, Src: Cisco_83:e4:54 (00:b0:8e:83:e4:54), Dst: IBM_10:60:99 (00:09:6b:10:60:99)
+    Destination: IBM_10:60:99 (00:09:6b:10:60:99)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: Cisco_83:e4:54 (00:b0:8e:83:e4:54)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 6]
+Internet Protocol Version 4, Src: 128.238.29.22, Dst: 128.238.38.160
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 182
+    Identification: 0xb50e (46350)
+    000. .... = Flags: 0x0
+        0... .... = Reserved bit: Not set
+        .0.. .... = Don't fragment: Not set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 126
+    Protocol: UDP (17)
+    Header Checksum: 0x4196 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 128.238.29.22
+    Destination Address: 128.238.38.160
+    [Stream index: 1]
+User Datagram Protocol, Src Port: 53, Dst Port: 3742
+    Source Port: 53
+    Destination Port: 3742
+    Length: 162
+    Checksum: 0xa318 [unverified]
+    [Checksum Status: Unverified]
+    [Stream index: 3]
+    [Stream Packet Number: 2]
+    [Timestamps]
+        [Time since first frame: 16.757000 milliseconds]
+        [Time since previous frame: 16.757000 milliseconds]
+    UDP payload (154 bytes)
+Domain Name System (response)
+    Transaction ID: 0x0003
+    Flags: 0x8580 Standard query response, No error
+        1... .... .... .... = Response: Message is a response
+        .000 0... .... .... = Opcode: Standard query (0)
+        .... .1.. .... .... = Authoritative: Server is an authority for domain
+        .... ..0. .... .... = Truncated: Message is not truncated
+        .... ...1 .... .... = Recursion desired: Do query recursively
+        .... .... 1... .... = Recursion available: Server can do recursive queries
+        .... .... .0.. .... = Z: reserved (0)
+        .... .... ..0. .... = Answer authenticated: Answer/authority portion was not authenticated by the server
+        .... .... ...0 .... = Non-authenticated data: Unacceptable
+        .... .... .... 0000 = Reply code: No error (0)
+    Questions: 1
+    Answer RRs: 1
+    Authority RRs: 3
+    Additional RRs: 3
+    Queries
+        www.mit.edu: type A, class IN
+            Name: www.mit.edu
+            [Name Length: 11]
+            [Label Count: 3]
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+    Answers
+        www.mit.edu: type A, class IN, addr 18.7.22.83
+            Name: www.mit.edu
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+            Time to live: 60 (1 minute)
+            Data length: 4
+            Address: 18.7.22.83
+    Authoritative nameservers
+        mit.edu: type NS, class IN, ns BITSY.mit.edu
+            Name: mit.edu
+            Type: NS (2) (authoritative Name Server)
+            Class: IN (0x0001)
+            Time to live: 21600 (6 hours)
+            Data length: 8
+            Name Server: BITSY.mit.edu
+        mit.edu: type NS, class IN, ns STRAWB.mit.edu
+            Name: mit.edu
+            Type: NS (2) (authoritative Name Server)
+            Class: IN (0x0001)
+            Time to live: 21600 (6 hours)
+            Data length: 9
+            Name Server: STRAWB.mit.edu
+        mit.edu: type NS, class IN, ns W20NS.mit.edu
+            Name: mit.edu
+            Type: NS (2) (authoritative Name Server)
+            Class: IN (0x0001)
+            Time to live: 21600 (6 hours)
+            Data length: 8
+            Name Server: W20NS.mit.edu
+    Additional records
+        BITSY.mit.edu: type A, class IN, addr 18.72.0.3
+            Name: BITSY.mit.edu
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+            Time to live: 21600 (6 hours)
+            Data length: 4
+            Address: 18.72.0.3
+        STRAWB.mit.edu: type A, class IN, addr 18.71.0.151
+            Name: STRAWB.mit.edu
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+            Time to live: 21600 (6 hours)
+            Data length: 4
+            Address: 18.71.0.151
+        W20NS.mit.edu: type A, class IN, addr 18.70.0.160
+            Name: W20NS.mit.edu
+            Type: A (1) (Host Address)
+            Class: IN (0x0001)
+            Time to live: 21600 (6 hours)
+            Data length: 4
+            Address: 18.70.0.160
+    [Request In: 19]
+    [Time: 16.757000 milliseconds]
+

@@ -1,0 +1,13 @@
+TShark 实际报文字段摘录  问题 10
+教材提供的参考包，2004 年，非本机抓包
+原始文件: dns-ethereal-trace-1.pcap
+
+Frame | relative time | DNS query | HTTP host | URI
+8|3.075845000|www.ietf.org||
+9|3.076689000|www.ietf.org||
+13|3.096708000||www.ietf.org|/
+28|3.191998000||www.ietf.org|/images/ietflogo2e.gif
+31|3.192869000||www.ietf.org|/images/blue.gif
+52|3.286844000||www.ietf.org|/images/redstar.gif
+53|3.287024000||www.ietf.org|/images/blue-line.jpg
+71|3.353822000||www.ietf.org|/images/isoc-small.gif

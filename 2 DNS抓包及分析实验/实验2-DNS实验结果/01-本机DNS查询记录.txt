@@ -1,0 +1,179 @@
+实际命令输出；本文件不等于网络抓包。
+
+$ date +%Y-%m-%d %H:%M:%S %Z %z
+2026-10-31 14:09:06 CST +0800
+
+[exit code: 0]
+
+$ ipconfig getifaddr en0
+172.20.10.5
+
+[exit code: 0]
+
+$ scutil --dns
+DNS configuration
+
+resolver #1
+  nameserver[0] : 114.114.114.114
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000002 (Reachable)
+
+resolver #2
+  domain   : local
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300000
+
+resolver #3
+  domain   : 254.169.in-addr.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300200
+
+resolver #4
+  domain   : 8.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300400
+
+resolver #5
+  domain   : 9.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300600
+
+resolver #6
+  domain   : a.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 300800
+
+resolver #7
+  domain   : b.e.f.ip6.arpa
+  options  : mdns
+  timeout  : 5
+  flags    : Request A records, Request AAAA records
+  reach    : 0x00000000 (Not Reachable)
+  order    : 301000
+
+DNS configuration (for scoped queries)
+
+resolver #1
+  nameserver[0] : 114.114.114.114
+  if_index : 17 (en0)
+  flags    : Scoped, Request A records, Request AAAA records
+  reach    : 0x00000002 (Reachable)
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 www.hdu.edu.cn
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+Name:	www.hdu.edu.cn
+Address: 198.18.2.205
+
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 -type=NS ox.ac.uk
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+ox.ac.uk	nameserver = dns1.ox.ac.uk.
+ox.ac.uk	nameserver = dns2.ox.ac.uk.
+ox.ac.uk	nameserver = auth6.dns.ox.ac.uk.
+ox.ac.uk	nameserver = auth5.dns.ox.ac.uk.
+ox.ac.uk	nameserver = auth4.dns.ox.ac.uk.
+ox.ac.uk	nameserver = dns0.ox.ac.uk.
+
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 dns1.ox.ac.uk
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+Name:	dns1.ox.ac.uk
+Address: 198.18.2.212
+
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 -type=MX yahoo.com dns1.ox.ac.uk
+Server:		dns1.ox.ac.uk
+Address:	198.18.2.212#53
+
+yahoo.com	mail exchanger = 1 mta5.am0.yahoodns.net.
+yahoo.com	mail exchanger = 1 mta7.am0.yahoodns.net.
+yahoo.com	mail exchanger = 1 mta6.am0.yahoodns.net.
+
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 -type=MX yahoo.com
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+yahoo.com	mail exchanger = 1 mta5.am0.yahoodns.net.
+yahoo.com	mail exchanger = 1 mta7.am0.yahoodns.net.
+yahoo.com	mail exchanger = 1 mta6.am0.yahoodns.net.
+
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 www.mit.edu
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+Name:	www.mit.edu
+Address: 198.18.2.213
+
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 -type=NS mit.edu
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+mit.edu	nameserver = use5.akam.net.
+mit.edu	nameserver = ns1-37.akam.net.
+mit.edu	nameserver = use2.akam.net.
+mit.edu	nameserver = asia1.akam.net.
+mit.edu	nameserver = eur5.akam.net.
+mit.edu	nameserver = asia2.akam.net.
+mit.edu	nameserver = usw2.akam.net.
+mit.edu	nameserver = ns1-173.akam.net.
+
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 bitsy.mit.edu
+Server:		114.114.114.114
+Address:	114.114.114.114#53
+
+Name:	bitsy.mit.edu
+Address: 198.18.2.206
+
+
+[exit code: 0]
+
+$ nslookup -timeout=3 -retry=1 www.aiit.or.kr bitsy.mit.edu
+Server:		bitsy.mit.edu
+Address:	198.18.2.206#53
+
+Name:	www.aiit.or.kr
+Address: 198.18.2.207
+
+
+[exit code: 0]

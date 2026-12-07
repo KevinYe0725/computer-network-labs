@@ -1,0 +1,301 @@
+{
+  "collected_at": "2026-10-31T14:11:32.967324+08:00",
+  "description": "通过 Google Public DNS 的 DNS-over-HTTPS JSON 接口查询；结果随时间和解析地点变化",
+  "results": {
+    "www.hdu.edu.cn": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "www.hdu.edu.cn.",
+          "type": 1
+        }
+      ],
+      "Answer": [
+        {
+          "name": "www.hdu.edu.cn.",
+          "type": 5,
+          "TTL": 1800,
+          "data": "www.split.hdu.edu.cn."
+        },
+        {
+          "name": "www.split.hdu.edu.cn.",
+          "type": 1,
+          "TTL": 600,
+          "data": "218.75.123.179"
+        }
+      ],
+      "Comment": "Response from 210.32.32.1."
+    },
+    "dns1.ox.ac.uk": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "dns1.ox.ac.uk.",
+          "type": 1
+        }
+      ],
+      "Answer": [
+        {
+          "name": "dns1.ox.ac.uk.",
+          "type": 1,
+          "TTL": 21481,
+          "data": "129.67.1.191"
+        }
+      ]
+    },
+    "bitsy.mit.edu": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "bitsy.mit.edu.",
+          "type": 1
+        }
+      ],
+      "Answer": [
+        {
+          "name": "bitsy.mit.edu.",
+          "type": 1,
+          "TTL": 1800,
+          "data": "18.0.72.3"
+        }
+      ],
+      "Comment": "Response from 23.74.25.64."
+    },
+    "mta5.am0.yahoodns.net": {
+      "Status": 0,
+      "TC": false,
+      "RD": true,
+      "RA": true,
+      "AD": false,
+      "CD": false,
+      "Question": [
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1
+        }
+      ],
+      "Answer": [
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1,
+          "TTL": 49,
+          "data": "67.195.228.111"
+        },
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1,
+          "TTL": 49,
+          "data": "67.195.204.73"
+        },
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1,
+          "TTL": 49,
+          "data": "67.195.228.110"
+        },
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1,
+          "TTL": 49,
+          "data": "67.195.204.79"
+        },
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1,
+          "TTL": 49,
+          "data": "98.136.96.75"
+        },
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1,
+          "TTL": 49,
+          "data": "98.136.96.77"
+        },
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1,
+          "TTL": 49,
+          "data": "67.195.204.72"
+        },
+        {
+          "name": "mta5.am0.yahoodns.net.",
+          "type": 1,
+          "TTL": 49,
+          "data": "98.136.96.76"
+        }
+      ]
+    }
+  },
+  "additional_verification": {
+    "collected_at": "2026-10-31T14:25:24.105513+08:00",
+    "results": {
+      "ox.ac.uk NS": {
+        "Status": 0,
+        "TC": false,
+        "RD": true,
+        "RA": true,
+        "AD": false,
+        "CD": false,
+        "Question": [
+          {
+            "name": "ox.ac.uk.",
+            "type": 2
+          }
+        ],
+        "Answer": [
+          {
+            "name": "ox.ac.uk.",
+            "type": 2,
+            "TTL": 21600,
+            "data": "dns0.ox.ac.uk."
+          },
+          {
+            "name": "ox.ac.uk.",
+            "type": 2,
+            "TTL": 21600,
+            "data": "auth6.dns.ox.ac.uk."
+          },
+          {
+            "name": "ox.ac.uk.",
+            "type": 2,
+            "TTL": 21600,
+            "data": "dns1.ox.ac.uk."
+          },
+          {
+            "name": "ox.ac.uk.",
+            "type": 2,
+            "TTL": 21600,
+            "data": "auth4.dns.ox.ac.uk."
+          },
+          {
+            "name": "ox.ac.uk.",
+            "type": 2,
+            "TTL": 21600,
+            "data": "auth5.dns.ox.ac.uk."
+          },
+          {
+            "name": "ox.ac.uk.",
+            "type": 2,
+            "TTL": 21600,
+            "data": "dns2.ox.ac.uk."
+          }
+        ],
+        "Comment": "Response from 2600:3c00:e000:19::1."
+      },
+      "mit.edu NS": {
+        "Status": 0,
+        "TC": false,
+        "RD": true,
+        "RA": true,
+        "AD": false,
+        "CD": false,
+        "Question": [
+          {
+            "name": "mit.edu.",
+            "type": 2
+          }
+        ],
+        "Answer": [
+          {
+            "name": "mit.edu.",
+            "type": 2,
+            "TTL": 1800,
+            "data": "ns1-173.akam.net."
+          },
+          {
+            "name": "mit.edu.",
+            "type": 2,
+            "TTL": 1800,
+            "data": "asia1.akam.net."
+          },
+          {
+            "name": "mit.edu.",
+            "type": 2,
+            "TTL": 1800,
+            "data": "eur5.akam.net."
+          },
+          {
+            "name": "mit.edu.",
+            "type": 2,
+            "TTL": 1800,
+            "data": "use2.akam.net."
+          },
+          {
+            "name": "mit.edu.",
+            "type": 2,
+            "TTL": 1800,
+            "data": "usw2.akam.net."
+          },
+          {
+            "name": "mit.edu.",
+            "type": 2,
+            "TTL": 1800,
+            "data": "ns1-37.akam.net."
+          },
+          {
+            "name": "mit.edu.",
+            "type": 2,
+            "TTL": 1800,
+            "data": "asia2.akam.net."
+          },
+          {
+            "name": "mit.edu.",
+            "type": 2,
+            "TTL": 1800,
+            "data": "use5.akam.net."
+          }
+        ],
+        "Comment": "Response from 193.108.91.37."
+      },
+      "yahoo.com MX": {
+        "Status": 0,
+        "TC": false,
+        "RD": true,
+        "RA": true,
+        "AD": false,
+        "CD": false,
+        "Question": [
+          {
+            "name": "yahoo.com.",
+            "type": 15
+          }
+        ],
+        "Answer": [
+          {
+            "name": "yahoo.com.",
+            "type": 15,
+            "TTL": 21,
+            "data": "1 mta6.am0.yahoodns.net."
+          },
+          {
+            "name": "yahoo.com.",
+            "type": 15,
+            "TTL": 21,
+            "data": "1 mta7.am0.yahoodns.net."
+          },
+          {
+            "name": "yahoo.com.",
+            "type": 15,
+            "TTL": 21,
+            "data": "1 mta5.am0.yahoodns.net."
+          }
+        ]
+      }
+    }
+  }
+}

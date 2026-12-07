@@ -1,0 +1,20 @@
+TShark 实际报文字段摘录  问题 20 至 23  指定 bitsy.mit.edu
+原始报文文件: 20-aiit-A-via-bitsy.pcapng
+筛选条件: frame.number == 3 || frame.number == 5 || frame.number == 6
+
+Frame 3  RESPONSE  A bitsy.mit.edu  ID=0x3d8f
+UDP 114.114.114.114:53 -> 198.18.0.1:65200
+Answer RRs=1  Additional RRs=0
+A: 198.18.2.206
+
+Frame 5  QUERY  A www.aiit.or.kr  ID=0x25c6
+UDP 198.18.0.1:63616 -> 198.18.2.206:53
+Answer RRs=0  Additional RRs=0
+
+Frame 6  RESPONSE  A www.aiit.or.kr  ID=0x25c6
+UDP 198.18.2.206:53 -> 198.18.0.1:63616
+Answer RRs=1  Additional RRs=0
+A: 198.18.2.207
+
+bitsy 的虚拟地址为 198.18.2.206，外部 DoH 对照为 18.0.72.3。
+代理接管 DNS，抓包不能证明响应来自真实的 bitsy 服务器。

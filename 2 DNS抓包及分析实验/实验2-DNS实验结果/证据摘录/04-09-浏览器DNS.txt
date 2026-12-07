@@ -1,0 +1,16 @@
+TShark 实际报文字段摘录  问题 4 至 9  浏览器 DNS 与 TCP
+原始报文文件: 04-browser-hdu.pcapng
+筛选条件: frame.number == 3 || frame.number == 7 || frame.number == 9
+
+Frame 3  QUERY  A www.hdu.edu.cn  ID=0xc308
+UDP 198.18.0.1:61533 -> 114.114.114.114:53
+Answer RRs=0  Additional RRs=0
+
+Frame 7  RESPONSE  A www.hdu.edu.cn  ID=0xc308
+UDP 114.114.114.114:53 -> 198.18.0.1:61533
+Answer RRs=1  Additional RRs=0
+A: 198.18.2.205
+
+Frame 9  TCP 198.18.0.1:61650 -> 198.18.2.205:443  (SYN)
+
+注：第 4 帧的 SYN 早于第 7 帧回复；第 9 帧的 SYN 在回复之后。
